@@ -2,7 +2,7 @@
 name: make-pdf
 preamble-tier: 1
 version: 1.0.0
-description: Turn any markdown file into a publication-quality PDF. (gstack)
+description: "Turn any markdown file into a publication-quality PDF. Use for: markdown to pdf, generate pdf, make pdf, export pdf. (gstack)"
 triggers:
   - markdown to pdf
   - generate pdf
@@ -131,6 +131,13 @@ No em dashes. No AI vocabulary: delve, crucial, robust, comprehensive, nuanced, 
 Reply in the language of the user's latest message unless asked otherwise. Code, commands, paths, identifiers and quoted output stay verbatim.
 
 The user has context you do not. Cross-model agreement is a recommendation, not a decision. The user decides.
+
+## Ground Rules
+
+- Never print a whole environment, git config or process table; tokens ride in them. Banned: `env`, bare `printenv`, `set` or `export` (or an empty `export $(...)`), `export -p`/`-n`, `declare -p`/`-x`, `typeset -p`, `set -x`, `git config --list`/`-l`, any `ps` with full args (`aux`, `-ef`, `-o args`), `docker top ... args`, `docker inspect` Env. Read one value by name (`git config --get <name>`), check a variable with `[ -n "${NAME:-}" ] && echo set`, list processes by name or pid.
+- Wait on CI with one `gstack-pr-wait <n> --until green` call, never a poll loop or `gh pr checks --watch`.
+- Ask each question once, after checking what you can yourself; until it is answered, list it as one waiting line in later updates instead of asking again.
+- Open every file you hand over and remove placeholders first: TODO, `<fill in>`, lorem ipsum, broken links and images.
 
 ## Completion Status Protocol
 
@@ -285,10 +292,11 @@ small with no visible quality loss.
 
 Remote (http/https) images are **blocked with a visible placeholder** by
 default — offline posture; pass `--allow-network` to fetch them. An image
-that resolves outside the markdown's directory (even via symlink) still
-inlines, but warns loudly; `--strict` makes it fatal. Files over 64MB or
-non-regular files (fifos, devices) degrade to a placeholder instead of
-hanging the run.
+that resolves outside the markdown's directory (even via symlink) is never
+read: it renders as a visible placeholder with a warning, and `--strict`
+makes it fatal. Only image files (png, jpeg, gif, webp, svg) inline; other
+files, files over 64MB and non-regular files (fifos, devices) degrade to a
+placeholder instead of hanging the run.
 
 Per-image directives, written immediately after the image:
 
@@ -322,8 +330,8 @@ promoted page is vertically centered. When the heuristic guesses wrong,
 ### CI mode — fail loud on missing assets
 
 ```bash
-"$P" generate docs.md --strict     # missing, remote, out-of-tree, oversized,
-                                 # and non-regular-file images exit non-zero
+"$P" generate docs.md --strict     # missing, remote, out-of-tree, non-image,
+                                 # oversized and non-regular-file images exit non-zero
                                  # instead of warn + placeholder
 ```
 
@@ -348,8 +356,9 @@ Branding:
 Output:
   --to pdf|html|docx         Output format (default: pdf). html = single
                              self-contained file; docx = content fidelity.
-  --strict                   Missing, remote, out-of-tree, oversized, or
-                             non-regular-file images fail the run (CI mode).
+  --strict                   Missing, remote, out-of-tree, non-image,
+                             oversized, or non-regular-file images fail the
+                             run (CI mode).
   --page-numbers             "N of M" footer (default on)
   --tagged                   Accessible PDF (default on)
   --outline                  PDF bookmarks from headings (default on)

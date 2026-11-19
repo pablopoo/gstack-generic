@@ -51,7 +51,8 @@ def compare(baseline, current, mapping, catalog):
             continue
         legacy = mapping.get(path)
         if legacy is None:
-            owners = [(str(Path(p).parent), source) for p, source in mapping.items() if Path(p).parent != Path('.')]
+            owners = [(str(Path(p).parent), source) for p, source in mapping.items()
+                      if Path(p).name == "SKILL.md" and Path(p).parent != Path('.')]
             matches = [(prefix, source) for prefix, source in owners if path.startswith(prefix + '/')]
             if matches:
                 legacy = max(matches, key=lambda pair: len(pair[0]))[1]

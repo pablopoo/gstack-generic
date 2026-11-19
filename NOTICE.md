@@ -14,8 +14,8 @@ and its installable plugin are mixed-license distributions, not MIT-only works.
 | `gstack-skills/` | Selected literal upstream text, licenses and notices; not installed. The source files listed in MANIFEST.txt remain byte-identical to their pinned originals. Original MIT and relevant Apache-2.0 terms are preserved, not replaced by the root MIT license. |
 
 The fixed comparison source is [garrytan/gstack at
-4c400661d93503d0dfe5e6bdbde6a6f8455a6cc3](https://github.com/garrytan/gstack/tree/4c400661d93503d0dfe5e6bdbde6a6f8455a6cc3),
-upstream version 1.96.0.0. Its complete [NOTICE](gstack-skills/NOTICE.md),
+bd449234aadb8aedd00fc7bd2050dd4cacd34c5c](https://github.com/garrytan/gstack/tree/bd449234aadb8aedd00fc7bd2050dd4cacd34c5c),
+upstream version 1.101.0.0. Its complete [NOTICE](gstack-skills/NOTICE.md),
 [MIT license](gstack-skills/LICENSE), and [third-party license texts](gstack-skills/licenses/)
 are retained. Upstream's descriptions of files outside the selected snapshot
 are provenance, not claims that those implementations are included here.
@@ -29,6 +29,11 @@ project's code is bundled. Full upstream notices also credit Hallmark contributo
 Google LLC, Theo Browne and Lauren Tan. Their original notices are retained even
 where only source identifiers, independently stated ideas, or no related code is
 distributed. No upstream or third-party trademark endorsement is claimed.
+
+The current upstream notice credits pstack's blast-radius guidance under
+`/ship` rather than the removed `/investigate` skill. This distribution retains
+pstack attribution for investigation guidance adapted from the earlier source
+as well.
 
 The primary impeccable license at
 [87d8f6d686782561fb572758d9a9bb8596a1a0e7](https://github.com/pbakaus/impeccable/tree/87d8f6d686782561fb572758d9a9bb8596a1a0e7)
@@ -64,6 +69,9 @@ and verify their source identities. See [the update process](methodology/UPDATE.
   do not incorporate the external framework's implementation or documentation
   prose. The original snapshot's bibliographic references are not relicensing
   statements.
+- The participant-observation method independently summarizes upstream's
+  [human-playtest guide](https://github.com/garrytan/gstack/blob/bd449234aadb8aedd00fc7bd2050dd4cacd34c5c/docs/howto-run-human-playtests.md).
+  The guide itself is not mirrored or installed.
 - The README links to official installation help rather than embedding its
   screenshot. No general redistribution permission for that image was
   established. External sites and images remain under their owners' terms;

@@ -22,7 +22,7 @@ Use available evidence; identify missing information only when it changes the de
 - Separate blockers from optional findings and deferred work.
 - Check that documentation relevant to changed behavior reflects the final work, including late corrections. Record missing or stale documentation as such rather than implying an audit completed.
 - Record changed surfaces, recovery, remaining risk, and next owner action. Preserve who approved what and under which conditions; carry approval forward only when those conditions still hold. A handoff label is not authority for further action.
-- Declare ready only when the stated gate is met.
+- Declare ready only when the stated gate is met. Make failed or skipped required checks visible to the recipient and name the owner of each outstanding decision.
 
 ## Result
 

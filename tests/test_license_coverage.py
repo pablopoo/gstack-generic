@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins/gstack-power-team"
 SOURCE_DIGESTS = {
     "gstack-skills/LICENSE": "e56fbb5b3d95756f3fa1cfefa24732ec79f18ece1ad08a4e79e00df57e8b198c",
-    "gstack-skills/NOTICE.md": "35b1b00d1421d6309ef379a4bb8b4c658783f8f19c4c5fd3f9f621b1e496daf0",
+    "gstack-skills/NOTICE.md": "bba8c7645c1e64e95b4c5d7faae7ac7d8f04f8b30cad39c6fd633e267495d962",
     "gstack-skills/licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "gstack-skills/licenses/MIT-elaya.txt": "5f9af6ce7083838497676a8dfa651ad8e2559fdabd4586afc73587beec476b0e",
     "gstack-skills/licenses/MIT-hallmark.txt": "06088a8b94598626f27612dea42300154bf7be967c85d9d3eee4490cb056af7d",

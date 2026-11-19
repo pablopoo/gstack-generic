@@ -10,6 +10,7 @@ Use the smallest set of methods that resolves the requested outcome. Existing de
 | What must change? | Accepted intent and current behavior | Acceptance criteria, boundaries, unresolved choices |
 | How should it work? | Experience needs, responsibilities, dependencies, failure modes | Design decisions and feasible sequence |
 | Is the change correct? | Actual changed behavior, expected outcomes, relevant unchanged behavior | Supported findings and verification evidence |
+| Where do people struggle? | Consented observations from representative tasks, including stopping points | Evidence for a design change or a narrower follow-up question |
 | Is local work ready to hand over? | Current review, actual verification coverage, remaining risks | Readiness judgment and next owner |
 | What should be retained? | Observed outcomes and decision rationale | Updated knowledge and targeted process improvements |
 
@@ -20,6 +21,7 @@ Use the smallest set of methods that resolves the requested outcome. Existing de
 - Define acceptance evidence before implementing consequential changes. Select the simplest coherent approach consistent with established constraints.
 - Distinguish investigation, which establishes causes, from correction, which changes behavior. A report-only request ends with findings.
 - Evaluate design intent separately from observed usability; a plausible design is not evidence that the implemented interaction works.
+- Use [participant observation](../skills/gstack-participant-observation/SKILL.md) when the decision depends on people's experience. Use scenario evaluation for functional behavior. Neither kind of evidence substitutes for the other.
 - Base review on the actual relevant content. If it changes, review the affected conclusions again before claiming current coverage. A decision to accept a known limitation is not a claim that no limitation exists.
 - Keep severity, confidence, review completion, and readiness distinct. An optional improvement may remain deferred when the agreed gate permits it; disclose the reason.
 - Empty verification provides no assurance. Record failed attempts, skipped checks, missing evidence, and the scope actually observed.

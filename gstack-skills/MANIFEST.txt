@@ -26,7 +26,6 @@ gstack-skills/freeze/SKILL.md
 gstack-skills/gstack-upgrade/SKILL.md
 gstack-skills/guard/SKILL.md
 gstack-skills/health/SKILL.md
-gstack-skills/investigate/SKILL.md
 gstack-skills/ios-clean/SKILL.md
 gstack-skills/ios-design-review/SKILL.md
 gstack-skills/ios-fix/SKILL.md
@@ -40,7 +39,6 @@ gstack-skills/modernize/SKILL.md
 gstack-skills/office-hours/SKILL.md
 gstack-skills/open-gstack-browser/SKILL.md
 gstack-skills/openclaw/skills/gstack-openclaw-ceo-review/SKILL.md
-gstack-skills/openclaw/skills/gstack-openclaw-investigate/SKILL.md
 gstack-skills/openclaw/skills/gstack-openclaw-office-hours/SKILL.md
 gstack-skills/openclaw/skills/gstack-openclaw-retro/SKILL.md
 gstack-skills/pair-agent/SKILL.md
@@ -50,6 +48,7 @@ gstack-skills/plan-eng-review/SKILL.md
 gstack-skills/plan-tune/SKILL.md
 gstack-skills/qa-only/SKILL.md
 gstack-skills/qa/SKILL.md
+gstack-skills/qm/sandbox/skills/gstack-plan/SKILL.md
 gstack-skills/retro/SKILL.md
 gstack-skills/review/SKILL.md
 gstack-skills/runaway-stopper/SKILL.md

@@ -2,7 +2,7 @@
 name: ubicloud
 preamble-tier: 2
 version: 1.0.0
-description: "Run a heavy suite, build or eval on an ephemeral 16-vCPU Ubicloud VM: TTL-named VMs, a reaper, quota preflight and a hang watchdog. (gstack)"
+description: "Run a heavy suite, build or eval on an ephemeral 16-vCPU Ubicloud VM: TTL-named VMs, a reaper, quota preflight and a hang watchdog. Use for: run on ubicloud, ubicloud vm, remote test run. (gstack)"
 triggers:
   - run on ubicloud
   - ubicloud vm
@@ -19,7 +19,7 @@ allowed-tools:
 
 ## Shared preamble (load first)
 
-This skill follows gstack shared preamble `4e82fa4c839f` (AskUserQuestion format, voice, writing, completeness and completion rules). If your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/ubicloud/sections/preamble.md` in full before the command below. A section or subsection here with a shared heading replaces the shared one.
+This skill follows gstack shared preamble `d8804c5ab6bf` (AskUserQuestion format, voice, writing, completeness and completion rules). If your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/ubicloud/sections/preamble.md` in full before the command below. A section or subsection here with a shared heading replaces the shared one.
 
 ## Preamble (run first)
 
@@ -252,7 +252,9 @@ fail only with `--rerun-failed`, and ends with `UBI_VERIFY: …`.
 - `UBICLOUD: left=<n> owner=<o> vm=<name> others=<n>` follows teardown. Report
   it with every result: `left=0` means this run's VM is confirmed gone. `left=1`
   or `left=unknown` turns a passing command into exit 1; run the printed `down`
-  command now. `others` counts this owner's other VMs, for information.
+  command now. When no `down` command is printed (after `UBI_CREATE_UNKNOWN`),
+  the VM may be another caller's: run `list`, and run `down` only once you know
+  the VM is yours. `others` counts this owner's other VMs, for information.
   `run --keep` prints `left=1 ... kept=1` instead and keeps its exit status.
 - Exit 124 with `watchdog: <phase> printed nothing for <n>s` (or `ran <n>s`)
   means the remote hung or exceeded its budget; the last 40 lines follow.

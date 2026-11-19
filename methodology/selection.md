@@ -39,6 +39,7 @@ Initial reduction: gstack adaptation 0.10.0, based on upstream 1.87.4.0. Later s
 | paired-review | Retained or consolidated | implementation-assessment |
 | deslop-shared-libs | Retained or consolidated | implementation-assessment |
 | autoplan | Retained or consolidated | integrated-planning |
+| scope-first-feature-plan | Retained or consolidated | integrated-planning |
 | devex-review | Retained or consolidated | integrated-planning |
 | plan-design-review | Retained or consolidated | integrated-planning |
 | plan-devex-review | Retained or consolidated | integrated-planning |
@@ -50,6 +51,7 @@ Initial reduction: gstack adaptation 0.10.0, based on upstream 1.87.4.0. Later s
 | method-codification | Retained or consolidated | method-codification |
 | methodology-refresh | Retained or consolidated | method-codification |
 | write-skill | Retained or consolidated | method-codification |
+| human-playtests | Retained or consolidated | participant-observation |
 | plan-ceo-review | Retained or consolidated | product-challenge |
 | product-challenge-alt | Retained or consolidated | product-challenge |
 | discovery-challenge | Retained or consolidated | product-discovery |

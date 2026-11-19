@@ -2,7 +2,7 @@
 name: ship
 preamble-tier: 4
 version: 1.0.0
-description: "Ship it: merge the base, run tests, review the diff, bump VERSION and CHANGELOG, push and create a PR. (gstack)"
+description: "Ship it: merge the base, run tests, review the diff, bump VERSION and CHANGELOG, push and create a PR. Use for: ship it, create a pr, push to main. (gstack)"
 allowed-tools:
   - Bash
   - Read
@@ -17,14 +17,13 @@ triggers:
   - ship it
   - create a pr
   - push to main
-  - deploy this
 ---
 <!-- AUTO-GENERATED from SKILL.md.tmpl — do not edit directly -->
 <!-- Regenerate: bun run gen:skill-docs -->
 
 ## Shared preamble (load first)
 
-This skill follows gstack shared preamble `4e82fa4c839f` (AskUserQuestion format, voice, writing, completeness and completion rules). If your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/ship/sections/preamble.md` in full before the command below. A section or subsection here with a shared heading replaces the shared one.
+This skill follows gstack shared preamble `d8804c5ab6bf` (AskUserQuestion format, voice, writing, completeness and completion rules). If your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/ship/sections/preamble.md` in full before the command below. A section or subsection here with a shared heading replaces the shared one.
 
 ## Preamble (run first)
 
@@ -424,7 +423,7 @@ VERDICT: {CLEARED or NOT CLEARED} — {reason}
 An outside review with status `unverified` or `unavailable` is missing coverage, never a pass.
 
 Over 200 lines, `DIFF:` recommends `/plan-eng-review` or `/autoplan`. `SCOPE: frontend=true` (from
-`gstack-diff-scope <base>`) with no design review: mention "Design Review not run — Step 9 includes the lite check; consider /design-review for a full visual audit."
+`gstack-diff-scope <base>`) (Lit or htm templates in .ts/.js count) with no design review: mention "Design Review: static (no preview declared) — Step 9 runs the lite check only; consider /design-review on a served page for a visual audit."
 
 Continue to Step 2 without asking; Step 9 applies the review gates.
 
@@ -644,8 +643,8 @@ Make bisectable commits; if already committed, continue to Step 16. Never create
    migrations may stand alone. Under 50 lines across fewer than 4 files may be one commit.
 2. Order dependencies first: infrastructure → models/services → controllers/views.
    Each commit works alone (no broken imports or missing code).
-3. Use `<type>: <summary>` (feat/fix/chore/refactor/docs) and a brief body; fixing a
-   user-named issue adds a `Fixes: #<n>` trailer. Leave VERSION, CHANGELOG/fragment, TODOS.md
+3. Subject: the change for a user in plain words, issue code last; brief body;
+   trailers last (a user-named issue: `Fixes: #<n>`). Leave VERSION, CHANGELOG/fragment, TODOS.md
    and the digest uncommitted: Step 16's `finish` commits them last with
    `--trailer 'Co-Authored-By: Claude <noreply@anthropic.com>'`. Do not add a Git tag.
 
@@ -659,27 +658,25 @@ Make bisectable commits; if already committed, continue to Step 16. Never create
 it. Content changes during or after verification restart at
 stage 1 and complete all five stages before Step 17. Content-preserving commits keep evidence valid.
 
-**One call for stages 1–4:** `~/.claude/skills/gstack/bin/gstack-ship-release finish --base <base> --reviewed-tree <tree> --reviewed-base <mb> --docs-post <audit-id>-post.json --lane <label>=<Step 5 command>... [--build <cmd>]... --trailer '<trailer>'`
+**One call for stages 1–4:** `~/.claude/skills/gstack/bin/gstack-ship-release finish --base <base> --reviewed-tree <tree> --reviewed-base <mb> --docs-post <audit-id>-post.json --lane <label>=<Step 5 command>... [--build <cmd>]... --trailer '<trailer>' [--plan "<Plan line>"]`
 also makes Step 15's item-3 commit and runs the pregate (`--docs-rechecked`,
 `--no-lanes-approved` record stage 2.2 and Step 5's approval).
 
 ### 1. Finish writers and prepare outputs
 
-Before `finish`, inspect writer handles, including the docs child. Confirm completion or
-termination before another writer runs; timeout or cancellation acknowledgment
-alone means STOP until confirmed.
+Before `finish`, confirm every writer (the docs child too) completed or terminated;
+an acknowledged timeout or cancellation alone means STOP until confirmed.
 
-Find declared generation/build commands in project instructions, manifests, build
-files and CI. Pass each to `finish` as `--build`. If none exists, record not applicable and
-the inspected sources. A missing prerequisite or failed build stops shipping:
-report **Build failed or prerequisite missing**, with the command, error and needed
-repair. Never invent a substitute command.
+Pass each declared generation/build command (instructions, manifests, build files, CI)
+as `--build`; with none, record N/A and the sources inspected.
+A missing prerequisite or failed build stops shipping: report **Build failed or prerequisite
+missing** with the command, error and repair. Never invent a substitute command.
 **If blocked:** repair it, repeat stage 1, then continue to stage 2: a content repair is behavior there.
 
 ### 2. Choose the change route
 
-`finish` runs `git diff <reviewed-tree> <current-tree>` (`--reviewed-tree`, saved before Step 12,
-against `~/.claude/skills/gstack/bin/gstack-wtree`) and prints `ROUTE:`. No saved tree: pass `review_binding.end_wtree` from Step 11.5's bound Step 9 record;
+`finish` runs `git diff <reviewed-tree> <current-tree>` (`--reviewed-tree`, saved before Step 12
+by `~/.claude/skills/gstack/bin/gstack-wtree`) and prints `ROUTE:`. No saved tree: pass `review_binding.end_wtree` from Step 11.5's bound Step 9 record;
 with none, insert `9 → 10 → 11 → 11.5`.
 
 Its `STOP:` names the route:
@@ -687,11 +684,12 @@ Its `STOP:` names the route:
 1. **Behavior, tests or build inputs changed:** Prompts/templates count as behavior.
    Insert `5–11.5 → 12–14 → 16` before the pending Step 17. It excludes Step 14.5 (a rebuild
    can change generated docs; compare before stage 3) and Step 15 (`finish` STOPs on an uncommitted
-   non-release file: commit it by Step 15's rules, then rerun). A STOP naming a scoped-review packet
+   non-release file: commit it per Step 15, rerun). Its Step 9 plans with `gstack-review-plan --post-review`
+   (at the cap: a stop for the owner). A STOP naming a scoped-review packet
    instead takes one reader (no round) and `--context-reviewed` rerun; a blocker is this item.
 2. **Only authored docs or release metadata changed:** Keep Step 8's original child
-   report and counts. Recheck affected plan items using their recorded verification
-   and append current evidence to the invocation record. If a classification is no
+   report and counts. Recheck affected plan items by their recorded verification and
+   log current evidence. If a classification is no
    longer supported, run Step 8's audit and decision gates only, then return to
    Step 16 stage 1; else rerun with `--docs-rechecked`. Never edit the child's counts yourself.
 3. **No changes, or the docs-only checks still support the plan:** `finish` continues to
@@ -867,16 +865,17 @@ A new PR or an existing draft needs no question: Step 19 creates or keeps the dr
 ~/.claude/skills/gstack/bin/gstack-ship-release push --branch <branch-name>
 ```
 
-It checks the branch, the offer, the gate above (`--gate-open <n>`; `--gate-open-approved` is B)
-`gstack-pregate sealed` and push guards, then `git ls-remote --heads origin refs/heads/<branch-name>` against HEAD: a failed lookup STOPs, a match prints
-`PUSH: ALREADY_PUSHED` (go to Step 18), else it runs `git push -u origin <branch-name>`.
+It checks the branch, the offer, the gate above (`--gate-open <n>`; `--gate-open-approved` is B),
+the sealed and push guards, then `git ls-remote --heads origin refs/heads/<branch-name>` against HEAD: a failed lookup STOPs,
+a match is `already_pushed` (Step 18), else `git push -u`. It ends with
+`PUSH: pushed|already_pushed|failed …`; quote it.
 
 **If the push fails, STOP.** No Step 19 or publication claim. Report the error:
 - **Non-fast-forward push:** fetch and inspect the remote, then merge under Step 3's
   conflict rules. Run Steps 5–16 before returning to Step 17. Never rewrite history.
 - **Authentication, hook or network failure:** repair the cause, then repeat Step 16
   even with unchanged content before returning to Step 17. Never bypass failed guards.
-Never force-push. Only a successful push or verified `ALREADY_PUSHED` proceeds.
+Never force-push. Only a successful push or `already_pushed` proceeds.
 
 After `EVIDENCE: DEFERRED`, run Step 5's `gstack-ship-release accept`; a `STOP:` there
 is a failed lane (stage 4). Continue to Step 18. No documentation writer runs after push.

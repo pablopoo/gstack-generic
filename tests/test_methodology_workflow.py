@@ -30,7 +30,14 @@ class UpdateWorkflowTests(unittest.TestCase):
         self.assertIsNone(rows["new/SKILL.md"]["method"])
         self.assertTrue(all(r["decision"] == "pending" for r in rows.values()))
 
-    def test_same_baseline_has_no_changes(self):
+    def test_mapped_document_does_not_claim_sibling_documents(self):
+        pass_through = module("compare_upstream")
+        baseline = {"commit": "old", "files": {}}
+        current = {"commit": "new", "version": "1", "files": {"docs/session.md": "a", "docs/other.md": "b"}}
+        rows = pass_through.compare(baseline, current, {"docs/session.md": "session"}, {"skills": [], "excluded": []})["changes"]
+        self.assertEqual({r["path"]: r["legacy_id"] for r in rows}, {"docs/session.md": "session", "docs/other.md": None})
+
+    def test_identical_inventory_is_empty(self):
         m = module("compare_upstream")
         state = {"commit": "same", "version": "1", "files": {"SKILL.md": "x"}}
         self.assertEqual(m.compare(state, state, {}, {"skills": [], "excluded": []})["changes"], [])

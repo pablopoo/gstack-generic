@@ -18,7 +18,7 @@ Use available evidence; identify missing information only when it changes the de
 ## Method
 
 - Test whether the plan addresses a real problem and outcome.
-- Challenge scope, wedge, assumptions, and exclusions.
+- Separate work the plan changes from material inspected only as evidence. Challenge scope against the smallest useful outcome. For a suspected bottleneck, name the workload at which it matters or mark scale unknown.
 - Review experience and operator consequences where material. Failure feedback should distinguish rejection from partial or unknown effects, agree across human and automated signals where applicable, name safe recovery and retry limits, and provide stable identification and useful diagnostics without exposing sensitive information.
 - Amend the plan from product and experience findings, preserve accepted requirements, then review architecture, sequence, risk, and verification against that final plan.
 - Turn unresolved choices into owned decision gates. Keep independently selectable changes separate, preserve accepted commitments across alternatives, and do not treat a navigation choice as implementation approval.

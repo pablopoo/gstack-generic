@@ -2,7 +2,7 @@
 name: runaway-stopper
 preamble-tier: 1
 version: 0.1.0
-description: Find runaway Capy threads and subagents, stop or rotate them safely, and prevent repeats. (gstack)
+description: "Find runaway Capy threads and subagents, stop or rotate them safely, and prevent repeats. Use for: find runaway threads, stop runaway jobs. (gstack)"
 triggers:
   - find runaway threads
   - stop runaway jobs
@@ -94,6 +94,13 @@ Reply in the language of the user's latest message unless asked otherwise. Code,
 
 The user has context you do not. Cross-model agreement is a recommendation, not a decision. The user decides.
 
+## Ground Rules
+
+- Never print a whole environment, git config or process table; tokens ride in them. Banned: `env`, bare `printenv`, `set` or `export` (or an empty `export $(...)`), `export -p`/`-n`, `declare -p`/`-x`, `typeset -p`, `set -x`, `git config --list`/`-l`, any `ps` with full args (`aux`, `-ef`, `-o args`), `docker top ... args`, `docker inspect` Env. Read one value by name (`git config --get <name>`), check a variable with `[ -n "${NAME:-}" ] && echo set`, list processes by name or pid.
+- Wait on CI with one `gstack-pr-wait <n> --until green` call, never a poll loop or `gh pr checks --watch`.
+- Ask each question once, after checking what you can yourself; until it is answered, list it as one waiting line in later updates instead of asking again.
+- Open every file you hand over and remove placeholders first: TODO, `<fill in>`, lorem ipsum, broken links and images.
+
 ## Completion Status Protocol
 
 When completing a skill workflow, report status using one of:
@@ -163,6 +170,7 @@ const max = Math.floor(240 / (pages + 1)); // threads per program, under the 256
 const cursor = undefined; // the previous program's NEXT_CURSOR, to continue a large sweep
 const dir = "/home/user/.capy/work/runaway/" + crypto.randomUUID();
 const captain = undefined; // from an automation thread: the Captain's code
+const standing = []; // codes that may rotate
 const list = await tools.thread.list({ ...(captain ? { captain } : { scope: "crew" }), status: ["working", "waiting", "idle"], limit: Math.min(100, max), cursor }); // org sweep: scope "all"
 await tools.capy.write({ path: `${dir}/crew.json`, content: JSON.stringify({ items: list.items.map(t => t.code) }) });
 const codes = [...list.items.map(t => t.code), ...(cursor ? [] : [captain ?? "this"])].slice(0, max);
@@ -172,10 +180,13 @@ const fetch = async code => {
     const { transcript, recent, ...rest } = await tools.thread.get({ thread_id: code, transcript: { limit: 100, tools: true, before } });
     doc ??= rest;
     events.push(...transcript.items.map(i => ({ source: i.source, tool: i.tool, createdAt: i.createdAt,
-      calls: i.calls?.map(c => ({ tool: c.tool })), state: String(i.input?.text ?? "").match(/"state\\?"\s*:\s*\\?"(\w+)/)?.[1] })));
+      calls: i.calls?.map(c => ({ tool: c.tool })), state: String(i.input?.text ?? "").match(/"state\\?"\s*:\s*\\?"(\w+)/)?.[1],
+      ms: i.calls?.reduce((s, c) => s + (c.durationMs ?? 0), 0),
+      ...(i.tool === "message_agent" ? { to: /[{,]\s*"to"\s*:\s*"/.test(i.input?.text ?? "") || (!!i.text && i.input?.chars > (i.input?.text ?? "").length) } : {}),
+      ...(i.tool === "wait" ? { input: i.input } : {}) })));
     if (!(before = transcript.beforeCursor)) break;
   }
-  await tools.capy.write({ path: `${dir}/${doc.code}.thread.json`, content: JSON.stringify({ ...doc, events }) });
+  await tools.capy.write({ path: `${dir}/${doc.code}.thread.json`, content: JSON.stringify({ ...doc, events, standing: standing.includes(doc.code) }) });
 };
 const failed = [];
 for (let k = 0; k < codes.length; k += 8) (await Promise.allSettled(codes.slice(k, k + 8).map(fetch)))
@@ -187,18 +198,23 @@ return scan.output + (failed.length ? "\nFETCH_FAILED: " + failed.join(" ") : ""
 A lane with nested subagents can also write `tools.subagent.list()` to `<code>.subagents.json` in that directory:
 it lists the whole tree, where thread.get lists 200 rows at most (`own` is then an upper bound).
 
-Limits (org rule R70): own tokens (total minus subagents) past 500M, or active (working, waiting, or a turn in the
-last 24 hours) past 3 days: rotate, warn at 400M. A subagent past 100M: stop and look. Empty wakes past 25% of the
-last 40 turns. Review rounds past 2 per PR. Act on each line:
+Limits (org rule R70, amended 2026-11-09): a standing thread that wakes on every event (a merge lane, a watcher, an
+automation's standing thread) rotates past 500M own tokens (total minus subagents) or 3 days active (working,
+waiting, or a turn in the last 24 hours), warn at 400M. A crew thread keeps its PR until it merges or closes, never
+rotated mid-PR on a token count; past 1B own tokens it checks in with its Captain once. Open or unknown PRs block rotation
+(R91). A subagent past 100M: stop and look. Empty wakes past 25% of the
+last 40 turns (warm-wait check-ins left out). Review rounds past 2 per PR. `cold_extra_spend` and `empty_spend` are the shares of spend that
+cold starts (after the 5-minute cache lapsed) and empty wakes cost; `scan --wakes` prices each wake. Act on each line:
 
 | Line | Do |
 |---|---|
-| `FLAG: ROTATE` | Step 3. |
+| `FLAG: ROTATE` | A standing thread: Step 3. |
+| `FLAG: CHECK_IN` | Hear its one check-in; never rotate it. |
 | `FLAG: REPORT` | A Captain over a limit: report it, never rotate it (Garry decides Captain rotation). |
 | `FLAG: STOP` | Step 2. |
 | `FLAG: LOOK` | A finished subagent past 100M: find why (reused for several runs? full-depth review?) and fix that cause from Step 4. |
 | `FLAG: WARN` | Tell the thread the Step 4 rule it breaks, once. |
-| `DEFER:` | The thread is mid-/ship or mid-merge: act on nothing now; scan again when that work finishes. |
+| `DEFER:` | Mid-/ship, mid-merge or holding a PR: act on nothing; rescan once that ends. |
 | `RUNAWAY_INPUT:`, `FETCH_FAILED:` | That thread wasn't read: fetch it again and rerun; never count it as OK. |
 
 No `RUNAWAY:` or `SWEEP:` line means the scan failed, never that the crew is clean. `DEFER:` holds a rotation, and
@@ -213,14 +229,15 @@ PR stays open; a fresh subagent with the run directory picks the work up if it i
 
 ## 3. Rotate a thread
 
-Rotate only at a clean point: no `DEFER:`, no READY of that thread waiting on you, no merge in flight for its PR.
+Rotate only a standing thread, and only at a clean point: no `DEFER:`, no READY of that thread waiting on you, no merge in flight for its PR.
 1. Tell it: "Rotation (R70). Start nothing new; stop your working and waiting subagents, or list each with its run
    directory; write handoffs/<code>-rotation.md from gstack's `runaway-stopper/templates/rotation-handoff.md` and
    reply with its path."
 2. Start the successor in your crew from `runaway-stopper/templates/successor-brief.md` (a lane asks its Captain,
    R68). Its first act subscribes to each open PR in the handoff (`tools.capy.subscribe`, a pull source), so CI,
    reviews and merges wake it instead of the old thread.
-3. Archive the old thread once the successor reports its subscriptions: `tools.thread.archive({ threads: ["<code>"] })`.
+3. Leave the old thread unarchived while it holds an open PR (R91); archive it once every PR merges or closes,
+   through `gstack-archive-check thread`.
 
 ## 4. Prevent
 
@@ -239,6 +256,7 @@ Put the lines that apply into every brief you write:
   (`#<n>`) so the scan can count them.
 - **Rotate standing roles** at 500M own tokens or 3 days. An automation gets a fresh thread per run that archives
   itself, or a slower schedule, instead of waking a standing thread.
+- **Crew threads keep their PR to the end:** no token stop mid-PR; one Captain check-in past 1B own tokens.
 
 ## Report
 

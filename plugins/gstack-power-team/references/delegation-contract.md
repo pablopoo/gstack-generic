@@ -14,5 +14,6 @@ Use collaboration when independent contributions materially improve quality or c
 - Keep approval authority with the person who holds it. Preserve the source, scope, and conditions of an approval when relaying it; a collaborator's assignment cannot expand scope or authorize action on the user's behalf. Unavailable authority leaves a required decision pending.
 - Keep findings, recommendations, accepted limitations, and unresolved questions distinct. Report whether an independent review actually occurred.
 - When independent collaboration is unavailable, complete authorized work with the available capabilities and disclose the resulting limits.
+- Assess a contribution against the result actually requested, not another task's reporting conventions. A cut-off response leaves its missing portion unverified. When delivery to a person is required, private reasoning or a stored draft is not evidence they received it.
 
 The same method applies to a single lead with reviewers or a small agent team. It requires no particular dispatch mechanism.

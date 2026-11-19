@@ -24,6 +24,7 @@ Select by the decision or result needed. These names identify methods, not execu
 | [Integrated Plan Review](../skills/gstack-integrated-planning/SKILL.md) | Turn a proposed plan into an ordered, testable delivery plan. |
 | [Integration Handoff](../skills/gstack-integration-handoff/SKILL.md) | Establish whether completed local work is ready to transfer, integrate, or continue. |
 | [Method Codification](../skills/gstack-method-codification/SKILL.md) | Create or revise reusable guidance when repeated verified work exposes a missing decision rule or stale overlap. |
+| [Participant Observation](../skills/gstack-participant-observation/SKILL.md) | Learn where people hesitate, misunderstand, or stop during a task, using observed sessions rather than predicted preferences. |
 | [Product Challenge](../skills/gstack-product-challenge/SKILL.md) | Challenge the value and scope of a proposed product direction before committing effort. |
 | [Product Discovery](../skills/gstack-product-discovery/SKILL.md) | Test whether an idea addresses a specific urgent problem before committing scope. |
 | [Readiness Triage](../skills/gstack-readiness-triage/SKILL.md) | Order pending work by dependency, conflict, and evidence needed to become ready. |

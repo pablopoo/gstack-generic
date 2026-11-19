@@ -18,7 +18,8 @@ Use available evidence; identify missing information only when it changes the de
 ## Method
 
 - Select relevant surfaces from the requested behavior, including those without a visual interface. Map states, transitions, preconditions, expected outcomes, and failure modes before probing.
-- Establish isolation and ownership of test state and downstream effects; a local entry point does not prove its effects are local. Unknown ownership blocks affected probes.
+- Establish isolation and ownership of test state and downstream effects, including where approval or decision records end up. Neither a local starting point nor a temporary copy proves isolation. If the destination is uncertain, do not run the affected probe.
+- For a first-use claim, try the intended first actions on the exact candidate from a fresh starting state with access equivalent to the intended user's. Record any help needed. Technical readiness alone does not establish usability, and a walkthrough does not establish user preference.
 - Prepare only authorized realistic state needed for the scenario. Observe both the immediate result and durable effects; acceptance of work is not evidence of completion. A containment or setup failure does not prove the intended target path was exercised.
 - Probe documented input constraints independently where relevant: violate the selected rule while satisfying the others, so an earlier rejection cannot hide a missing guard. Inspect failure signals, safe recovery, and caller-appropriate diagnostics against the contract.
 - Cover relevant invalid input, denied access, cancellation, retry limits, duplicate effects, competing operations, and partial-failure recovery against the declared contract; do not invent guarantees. For state-changing behavior, map distinct state and owner-action combinations to expected durable results and their own evidence; a sibling case or success status alone does not prove preservation.

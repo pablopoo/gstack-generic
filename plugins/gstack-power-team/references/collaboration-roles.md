@@ -24,6 +24,7 @@ Responsibilities suggest capabilities to look for among available collaborators.
 | [Integrated Plan Review](../skills/gstack-integrated-planning/SKILL.md) | strategic-judgment |
 | [Integration Handoff](../skills/gstack-integration-handoff/SKILL.md) | implementation-and-validation |
 | [Method Codification](../skills/gstack-method-codification/SKILL.md) | strategic-judgment |
+| [Participant Observation](../skills/gstack-participant-observation/SKILL.md) | bounded-evidence-work |
 | [Product Challenge](../skills/gstack-product-challenge/SKILL.md) | strategic-judgment |
 | [Product Discovery](../skills/gstack-product-discovery/SKILL.md) | strategic-judgment |
 | [Readiness Triage](../skills/gstack-readiness-triage/SKILL.md) | strategic-judgment |

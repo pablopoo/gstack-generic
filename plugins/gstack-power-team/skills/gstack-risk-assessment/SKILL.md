@@ -20,7 +20,7 @@ Use available evidence; identify missing information only when it changes the de
 - Define scope, boundaries, assets, actors, and abuse paths.
 - Separate supported findings from hypotheses and coverage gaps.
 - Calibrate severity from reachability, impact, likelihood, and controls; keep unknown reachability explicitly unknown.
-- Report complete, partial, or unassessed coverage.
+- Report complete, partial, or unassessed coverage. For a broader audience, report the status and a non-revealing reference; keep sensitive locations, evidence and reproduction details with authorized recipients.
 - Give each supported finding a repair or verification action. For a validated cause, inspect other in-scope entry points for the same pattern; establish each variant's reachability, impact, and evidence independently rather than copying the first finding's verdict.
 - Record freshness, confidence, and counterevidence separately from severity; fresh evidence is required to close an earlier finding.
 - Assess the actual representation crossing each relevant boundary, including transformations. Unavailable or incomplete checks remain unassessed; report limits without exposing sensitive content.

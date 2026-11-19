@@ -1,6 +1,6 @@
 # GStack Generic
 
-A curated methodology-only adaptation of Garry Tan's gstack for local development. Version 1.3.0 contains 27 distinct methods and one coordinator, consolidated from the previous 60 skills. Methods define inputs, decisions, evidence, results, and scope; they do not prescribe tools or executable commands.
+A curated methodology-only adaptation of Garry Tan's gstack for local development. Version 1.4.0 contains 28 distinct methods and one coordinator, consolidated from the previous 60 skills. Methods define inputs, decisions, evidence, results, and scope; they do not prescribe tools or executable commands.
 
 The installed bundle lives in `plugins/gstack-power-team`. The authoring catalog, upstream tracking, selection rationale, and maintenance utilities live outside that bundle.
 
@@ -82,11 +82,11 @@ Use gstack-root-cause-investigation to establish why this failure occurs.
 Separate observations from hypotheses; do not assume a repair is authorized.
 ```
 
-The [method index](plugins/gstack-power-team/references/method-index.md) lists all 27 methods and their entry conditions. Names identify instructions, not executable commands. Use the smallest applicable set; a straightforward review does not need discovery, design, or a team of agents.
+The [method index](plugins/gstack-power-team/references/method-index.md) lists all 28 methods and their entry conditions. Names identify instructions, not executable commands. Use the smallest applicable set; a straightforward review does not need discovery, design, or a team of agents.
 
 ## Skills and coordination
 
-This is one plugin containing **28 skills: 27 methods and the `gstack-team` coordinator**. The groups below organize the methods for browsing; they are not extra skills or permanent agents.
+This is one plugin containing **29 skills: 28 methods and the `gstack-team` coordinator**. The groups below organize the methods for browsing; they are not extra skills or permanent agents.
 
 ```mermaid
 flowchart LR
@@ -95,7 +95,7 @@ flowchart LR
     choice --> team["gstack-team<br/>Select relevant methods and preserve dependencies"]
     team --> frame["Frame and plan<br/>Discovery, challenge, specification,<br/>design and architecture planning"]
     team --> assess["Investigate and assess<br/>Root cause, health, risk,<br/>comparison and implementation assessment"]
-    team --> verify["Correct, evaluate and hand off<br/>Defect correction, scenario evaluation,<br/>change review and readiness"]
+    team --> verify["Correct, evaluate and hand off<br/>Scenario and participant evaluation,<br/>change review and readiness"]
     team --> retain["Support and learn<br/>Context, evidence, documentation,<br/>diagrams, retrospection and codification"]
     ownership["Optional delegation<br/>Available capabilities, bounded ownership,<br/>one lead responsible for synthesis"] -.-> team
 ```
@@ -158,12 +158,14 @@ Version 1.2.3 updates installation guidance for the public central catalog and p
 
 Version 1.3.0 integrates verification coverage, bounded repetitive work, ownership-preserving handoffs, outcome-based guidance assessment and review-selection freshness. The method count and tool-independent local scope remain unchanged. See [the update record](methodology/updates/1.3.0.md).
 
+Version 1.4.0 adds participant observation and folds scope-first feature review into integrated planning. See [the update record](methodology/updates/1.4.0.md).
+
 ## Attribution
 
 Derived from **[Garry Tan's gstack](https://github.com/garrytan/gstack)**. This is an independent methodology-only adaptation, not the original tool stack. Adaptation author: Pablo Poo.
 
-- Source plugin version: **1.3.0**; a marketplace may select an older reviewed revision.
-- Text-only upstream snapshot: **1.96.0.0**, commit [`4c400661d93503d0dfe5e6bdbde6a6f8455a6cc3`](https://github.com/garrytan/gstack/tree/4c400661d93503d0dfe5e6bdbde6a6f8455a6cc3).
+- Source plugin version: **1.4.0**; a marketplace may select an older reviewed revision.
+- Text-only upstream snapshot: **1.101.0.0**, commit [`bd449234aadb8aedd00fc7bd2050dd4cacd34c5c`](https://github.com/garrytan/gstack/tree/bd449234aadb8aedd00fc7bd2050dd4cacd34c5c).
 - Original notices and upstream licenses are preserved in [`gstack-skills/NOTICE.md`](gstack-skills/NOTICE.md) and [`gstack-skills/licenses/`](gstack-skills/licenses/).
 - Original contributions are MIT; third-party terms are not replaced by that grant. The installed package declares `MIT AND Apache-2.0` and includes complete licenses, notices and modification marks. See the [repository scope](NOTICE.md), [root license](LICENSE), and [installed notices](plugins/gstack-power-team/NOTICE.md).
 

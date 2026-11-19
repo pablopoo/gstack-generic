@@ -5,7 +5,7 @@ This is a maintainer workflow, outside the installed plugin. The plugin contains
 ## Source Of Truth
 
 - `skill-catalog.json` defines the selected methods, their distinctive inputs, decisions, outputs, boundaries, and legacy source IDs.
-- `upstream-map.json` links original upstream skill paths to those legacy IDs.
+- `upstream-map.json` links upstream skills and individually selected supporting documents to source IDs. A mapped document owns only its exact path; only a skill entry groups supporting files from its directory. Historical IDs can remain when the original file is retired but the method is retained.
 - `upstream-lock.json` pins the reviewed commit and content identities for instruction text, including supporting documents and templates.
 - `selection.md` records consolidation and exclusions. It is generated from the catalog.
 - The separate `gstack-skills` directory preserves literal upstream text for comparison; it is never packaged or installed.

@@ -2,7 +2,7 @@
 name: learn
 preamble-tier: 2
 version: 1.1.0
-description: Manage project learnings.
+description: "Manage project learnings. Use for: show learnings, what have we learned."
 triggers:
   - show learnings
   - what have we learned
@@ -21,7 +21,7 @@ allowed-tools:
 
 ## Shared preamble (load first)
 
-This skill follows gstack shared preamble `4e82fa4c839f` (AskUserQuestion format, voice, writing, completeness and completion rules). If your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/learn/sections/preamble.md` in full before the command below. A section or subsection here with a shared heading replaces the shared one.
+This skill follows gstack shared preamble `d8804c5ab6bf` (AskUserQuestion format, voice, writing, completeness and completion rules). If your Read of that file, headed by this id, is still in context, do not read it again; otherwise Read `~/.claude/skills/gstack/learn/sections/preamble.md` in full before the command below. A section or subsection here with a shared heading replaces the shared one.
 
 ## Preamble (run first)
 
@@ -106,7 +106,7 @@ appends one. Both live in `~/.claude/skills/gstack/bin/` and take `--help`. Pick
 
 | Request | Run | Then |
 |---|---|---|
-| show (default) | `~/.claude/skills/gstack/bin/gstack-learnings-search --limit 20` | group by type; if empty, say none are recorded yet and that /review, /ship, /investigate and other skills record them as they work |
+| show (default) | `~/.claude/skills/gstack/bin/gstack-learnings-search --limit 20` | group by type; if empty, say none are recorded yet and that /review, /ship and other skills record them as they work |
 | search | `~/.claude/skills/gstack/bin/gstack-learnings-search --query "<words>" --limit 20` | show the matches |
 | other projects | add `--cross-project` | only user-stated learnings from other projects appear |
 | stats | `~/.claude/skills/gstack/bin/gstack-learnings-search --stats` | show the counts as a table |
