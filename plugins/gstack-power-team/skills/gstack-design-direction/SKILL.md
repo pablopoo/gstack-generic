@@ -1,6 +1,6 @@
 ---
 name: gstack-design-direction
-description: "Choose a coherent experience direction when design intent is unsettled."
+description: "Choose an experience direction or adapt a visual reference to the needs of a different task."
 ---
 
 # Design Direction
@@ -20,7 +20,8 @@ Use available evidence; identify missing information only when it changes the de
 - Establish primary user purpose and conditions of use.
 - Identify decisions to preserve and justified exceptions; distinguish researched facts from defaults and inferred preferences. Replacement of accepted decisions needs authorization.
 - Compare alternatives that differ on meaningful experience criteria using equivalent briefs. Attribute independent contributions and synthesize by criteria rather than vote count; material brief changes require renewed comparison.
-- Choose the direction best supporting the primary task.
+- When adapting a permitted reference, identify observable patterns in hierarchy, typography, spacing, color and contrast. Separate measurements from estimates. A single still cannot establish transitions, focus behavior or how the layout adapts.
+- Choose the direction that best supports the target task. Check a representative example with the intended content, primary actions and access needs before reusing proportions or density. State what to preserve, adapt or reject and why.
 - Record reusable decisions and open tradeoffs.
 
 ## Result

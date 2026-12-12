@@ -19,6 +19,7 @@ Use available evidence; identify missing information only when it changes the de
 
 - Establish why work matters and verify current state.
 - Define behavior, exclusions, dependencies, and affected areas.
+- Distinguish permission from obligation. If a rule says an action is allowed only under a condition, ask whether it must also happen when that condition holds. When required, include a positive case that doing nothing would fail.
 - Write observable acceptance criteria and recovery posture. For planned checks, state the wrong outcome they should reject and what a pass would not establish, including simulated substitutes for real behavior.
 - Expose ambiguity, contradictions, and unresolved decisions.
 - Reject detail that changes no necessary decision.

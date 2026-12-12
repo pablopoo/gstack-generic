@@ -63,6 +63,36 @@ class UpdateWorkflowTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             module("generate_methodologies").validate(bad)
 
+    def test_new_source_decisions_are_discoverable_without_upstream(self):
+        generator = module("generate_methodologies")
+        catalog = json.loads(generator.CATALOG.read_text())
+        mapping = json.loads((ROOT / "methodology/upstream-map.json").read_text())
+        owners = {source: skill["id"] for skill in catalog["skills"] for source in skill["sources"]}
+        routes = {
+            "port": "incremental-migration",
+            "digital-twin": "contract-simulation",
+            "ci-audit": "workflow-efficiency",
+            "build-check": "defect-correction",
+            "design-taste": "design-direction",
+            "qm/sandbox/skills/gstack-review": "change-review",
+        }
+        index = (generator.PLUGIN / "references/method-index.md").read_text()
+        process = (generator.PLUGIN / "references/process-map.md").read_text()
+        for folder, method in routes.items():
+            with self.subTest(source=folder):
+                self.assertEqual(owners.get(mapping.get(f"{folder}/SKILL.md")), method)
+                link = f"(../skills/gstack-{method}/SKILL.md)"
+                self.assertEqual(index.count(link), 1)
+                if method in {"incremental-migration", "contract-simulation", "workflow-efficiency"}:
+                    self.assertIn(link, process)
+
+    def test_active_instruction_sources_are_mapped(self):
+        inventory = json.loads((ROOT / "methodology/upstream-lock.json").read_text())["files"]
+        mapping = json.loads((ROOT / "methodology/upstream-map.json").read_text())
+        active = {path for path in inventory if Path(path).name == "SKILL.md"}
+        # Retired source IDs may still explain the origin of a retained methodology.
+        self.assertEqual(active - mapping.keys(), set())
+
     def test_rendered_bundle_matches_catalog_and_has_valid_headers(self):
         generator = module("generate_methodologies")
         catalog = json.loads(generator.CATALOG.read_text())
@@ -94,7 +124,9 @@ class UpdateWorkflowTests(unittest.TestCase):
         forbidden = re.compile(
             r"```|https?://|~/|\{\{[A-Z_]+|"
             r"\b(?:gpt-\S+|Claude|Codex|Bash|AskUserQuestion|Playwright|"
-            r"React|Next\.js|Django|Rails|Vercel|Supabase|GitHub|Bun|npm|pip)\b",
+            r"React|Next\.js|Django|Rails|Vercel|Supabase|GitHub|Bun|npm|pip|"
+            r"GitLab|Jenkins|Docker|Kubernetes|Stripe|Slack|OpenAPI|Capy|"
+            r"gstack-(?:port|ci-audit|digital-twin|build-check|design-taste))\b",
             re.IGNORECASE,
         )
         for path in list((plugin / "skills").rglob("*.md")) + list((plugin / "references").rglob("*.md")):

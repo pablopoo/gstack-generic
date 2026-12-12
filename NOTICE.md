@@ -14,8 +14,8 @@ and its installable plugin are mixed-license distributions, not MIT-only works.
 | `gstack-skills/` | Selected literal upstream text, licenses and notices; not installed. The source files listed in MANIFEST.txt remain byte-identical to their pinned originals. Original MIT and relevant Apache-2.0 terms are preserved, not replaced by the root MIT license. |
 
 The fixed comparison source is [garrytan/gstack at
-bd449234aadb8aedd00fc7bd2050dd4cacd34c5c](https://github.com/garrytan/gstack/tree/bd449234aadb8aedd00fc7bd2050dd4cacd34c5c),
-upstream version 1.101.0.0. Its complete [NOTICE](gstack-skills/NOTICE.md),
+8e8674724025061f596411e5f610247773702d46](https://github.com/garrytan/gstack/tree/8e8674724025061f596411e5f610247773702d46),
+upstream version 1.110.3.0. Its complete [NOTICE](gstack-skills/NOTICE.md),
 [MIT license](gstack-skills/LICENSE), and [third-party license texts](gstack-skills/licenses/)
 are retained. Upstream's descriptions of files outside the selected snapshot
 are provenance, not claims that those implementations are included here.
@@ -23,12 +23,21 @@ are provenance, not claims that those implementations are included here.
 ## Third-Party Chain
 
 The installed [scope table](plugins/gstack-power-team/NOTICE.md) maps the methods
-to Garry Tan, Paul Bakaus/impeccable, Elaya, Nico Bailon, and the other upstream
-credits. Conservative notice retention does not assert that every referenced
-project's code is bundled. Full upstream notices also credit Hallmark contributors,
-Google LLC, Theo Browne and Lauren Tan. Their original notices are retained even
-where only source identifiers, independently stated ideas, or no related code is
-distributed. No upstream or third-party trademark endorsement is claimed.
+to Garry Tan, Paul Bakaus/impeccable, Elaya, Nico Bailon, Julien Thibeaut, and
+the other upstream credits. Conservative notice retention does not assert that
+every referenced project's code is bundled. Full upstream notices also credit
+Hallmark contributors, Google LLC, Theo Browne, Lauren Tan and Dan McAteer.
+Their attribution is retained even where only source identifiers, independently
+stated ideas, or no related code is distributed. No upstream or third-party
+trademark endorsement is claimed.
+
+Upstream attributes design measurement and specimen work, including the
+archived Design Taste workflow, to Julien Thibeaut's ibelick/skills. The
+[MIT text](gstack-skills/licenses/MIT-ibelick.txt) is retained in the archive
+and installed package. Neither includes the measurement code, canvas runtime
+or reference assets. Upstream credits Lauren Tan and Dan McAteer for ideas
+behind its agent prose audit, not copied text or code. That credit travels in
+the notices; the audit implementation is not bundled.
 
 The current upstream notice credits pstack's blast-radius guidance under
 `/ship` rather than the removed `/investigate` skill. This distribution retains
@@ -70,7 +79,7 @@ and verify their source identities. See [the update process](methodology/UPDATE.
   prose. The original snapshot's bibliographic references are not relicensing
   statements.
 - The participant-observation method independently summarizes upstream's
-  [human-playtest guide](https://github.com/garrytan/gstack/blob/bd449234aadb8aedd00fc7bd2050dd4cacd34c5c/docs/howto-run-human-playtests.md).
+  [human-playtest guide](https://github.com/garrytan/gstack/blob/8e8674724025061f596411e5f610247773702d46/docs/howto-run-human-playtests.md).
   The guide itself is not mirrored or installed.
 - The README links to official installation help rather than embedding its
   screenshot. No general redistribution permission for that image was

@@ -3,6 +3,81 @@
   "modification_notice": "Rewritten and consolidated by Pablo Poo. Retained third-party MIT and Apache-2.0 terms and attribution are documented in ../NOTICE.md.",
   "skills": [
     {
+      "id": "incremental-migration",
+      "title": "Incremental Migration",
+      "description": "Plan a staged replacement or decide whether the next part of a rewrite preserves required behavior as the original evolves.",
+      "phase": "planning",
+      "inputs": [
+        "reference behavior and candidate state",
+        "affected consumers, shared state and dependencies",
+        "required invariants, approved differences and recovery constraints"
+      ],
+      "method": [
+        "Identify the reference revision and the behavior to preserve. Distinguish intentional changes from discrepancies. Name the owner, scope and expiry or review condition of each accepted difference.",
+        "Order small, independently verifiable stages by dependency. Keep inseparable changes together or introduce a temporary compatibility boundary with a retirement condition. If a stage cannot be reviewed or reversed safely, revise the split.",
+        "For each stage, specify prerequisites, mixed old and new behavior, who writes shared state, and how to recover after partial progress. Switching back is not recovery if earlier readers cannot interpret the new state.",
+        "Compare both paths under equivalent inputs and starting conditions. Check errors, durable effects and repeat attempts as well as returned values. A shared unexpected failure or a check that never reaches the changed behavior cannot demonstrate equivalence.",
+        "Reconcile changes to the reference, consumers or predecessors before carrying evidence forward. Check the combined result of the stages in the proposed order. Recheck affected cases and interactions; preserve unaffected results with their original scope.",
+        "Recommend advancing only when required behavior, approved differences and recovery are supported by current evidence. Otherwise hold, identify the first unmet prerequisite or recommend recovery if state is already at risk. Proposed checks are not results.",
+        "Treat retirement as a separate decision. Establish that no required consumer still depends on the original path."
+      ],
+      "output": "An ordered migration plan or stage verdict with verified behavior, open differences, recovery criteria and the next safe step.",
+      "boundary": "Planning and assessment only. Does not authorize moving data, changing active behavior, retiring the original or performing recovery.",
+      "capability": "strategic-judgment",
+      "sources": [
+        "port"
+      ]
+    },
+    {
+      "id": "contract-simulation",
+      "title": "Contract Simulation",
+      "description": "Design or assess a local substitute for an unavailable dependency and establish which integration claims its behavior can support.",
+      "phase": "verification",
+      "inputs": [
+        "operations and caller expectations",
+        "available contract evidence and its revision",
+        "local isolation boundaries and permitted test data"
+      ],
+      "method": [
+        "For each operation, separate independently supported behavior from assumptions derived from the caller. A substitute built only from the caller's expectations can exercise that caller but cannot confirm the dependency agrees.",
+        "Use minimal synthetic examples. Confirm that all destinations, including retries, redirects and delayed effects, stay inside the authorized local boundary. If isolation is uncertain, stop before exercising the interaction; never fall back to a real dependency.",
+        "Model only the state and responses the decision depends on. Reject unexpected interactions rather than returning success by default. Include relevant failures, repeated requests, delayed completion and out-of-order events.",
+        "Matching the shape of a response does not prove the meaning of its values. Check both sides: what the caller actually sent and how it handled the observed reply and subsequent effects. Establish which substitute received each interaction. Verify observable outcomes rather than private implementation steps. Missing observations, unused substitutes and unexpected calls leave the affected claim unverified.",
+        "Tie results to the contract, substitute and candidate versions. Revisit affected cases after changes. Separate simulated behavior, independently supported agreement and untested real-world conditions such as timing or policy."
+      ],
+      "output": "A local simulation plan or evidence report by operation, with assumptions, observed interactions, discrepancies and explicit limits on what passed.",
+      "boundary": "Use only authorized local evidence and test state. A plan is not a test run; simulation does not authorize changes, real credentials, external contact or claims about a live dependency.",
+      "capability": "implementation-and-validation",
+      "sources": [
+        "digital-twin"
+      ]
+    },
+    {
+      "id": "workflow-efficiency",
+      "title": "Workflow Efficiency",
+      "description": "Find what delays a multi-step workflow or wastes resources, distinguishing elapsed time from total work and cost.",
+      "phase": "review",
+      "inputs": [
+        "completion condition and required checks",
+        "step dependencies, timings and representative workloads",
+        "resource constraints and available cost evidence"
+      ],
+      "method": [
+        "Choose the goal: faster completion, less work or lower cost. Define comparable start and end points. State what the sample covers and where records are missing. Separate completed, interrupted and failed runs; include retries and discarded work in resource totals.",
+        "Trace prerequisites, waits, parallel branches and required completion points. Distinguish time queued, active work and waiting on other steps. Do not add overlapping durations to estimate elapsed time.",
+        "Identify the dependency chain that determines completion for each observed run. A long step with spare time may consume resources without delaying the result. Without reliable ordering or timing, report suspected constraints rather than a measured critical path.",
+        "Look for repeated preparation, unnecessary sequencing, uneven partitions and reuse that costs more than it saves. Check for hidden dependencies, shared limits and required failure handling before suggesting parallelism or removal.",
+        "Recompute the limiting chain after each proposed change; another branch may become decisive. Separate estimated time savings from measured results and resource use from actual charges. Unknown cost is not zero.",
+        "Rank bounded experiments by expected benefit, risk and evidence quality. Reassess under equivalent workload, correctness and coverage; skipping required work is not an efficiency gain."
+      ],
+      "output": "A read-only bottleneck assessment with evidence, separate time and resource impacts, uncertainties and a prioritized validation experiment.",
+      "boundary": "No changes to the workflow, resource allocations or required checks. Use supplied or locally available evidence only.",
+      "capability": "bounded-evidence-work",
+      "sources": [
+        "ci-audit"
+      ]
+    },
+    {
       "id": "participant-observation",
       "title": "Participant Observation",
       "description": "Learn where people hesitate, misunderstand, or stop during a task, using observed sessions rather than predicted preferences.",
@@ -62,8 +137,9 @@
       ],
       "method": [
         "Define observable success, alternatives, sampling, retry rules, and stopping criteria before measurement. Freeze these for the comparison; later changes start a separately labeled evaluation, not a revised verdict on the original run.",
-        "Separate development examples from held-out evidence and disclose prior exposure. Where identity could bias judgment, conceal irrelevant labels and assess observed behavior rather than self-reported compliance.",
+        "Keep held-out evidence and grading independent of the candidate. Disclose prior exposure to evaluation cases. Where identity could bias judgment, conceal irrelevant labels and assess observed behavior rather than self-reported compliance.",
         "Before a costly or consequential evaluation, validate the measurement process with known positive and negative cases and a bounded pilot. Estimate total resource demand with uncertainty; scaling beyond authorized limits requires approval, not self-approval when the owner is unavailable.",
+        "Check whether variation across independent baseline runs obscures the smallest difference that would change the decision. If the comparison cannot resolve it, report exploratory evidence rather than equivalence or a winner.",
         "Hold workload, environment, and coverage constant. For performance claims, verify that correct work actually completes inside the measured interval, separate diagnostic observation from timing, use realistic configurations, and check whether the gain is plausible given the limiting resource and end-to-end workload.",
         "Separate measured change from inferred cause and correctness from incremental benefit. A baseline already at the measurement ceiling may leave improvement or equivalence unproven. Opinions about likely behavior are hypotheses, not observed outcomes. When evaluating decision support, record predictions and confidence before revealing the independent reference decision; evaluation alone does not authorize transferring decision authority.",
         "Reject missing baselines and non-equivalent coverage.",
@@ -213,7 +289,7 @@
     {
       "id": "design-direction",
       "title": "Design Direction",
-      "description": "Choose a coherent experience direction when design intent is unsettled.",
+      "description": "Choose an experience direction or adapt a visual reference to the needs of a different task.",
       "phase": "design",
       "inputs": [
         "audience",
@@ -224,7 +300,8 @@
         "Establish primary user purpose and conditions of use.",
         "Identify decisions to preserve and justified exceptions; distinguish researched facts from defaults and inferred preferences. Replacement of accepted decisions needs authorization.",
         "Compare alternatives that differ on meaningful experience criteria using equivalent briefs. Attribute independent contributions and synthesize by criteria rather than vote count; material brief changes require renewed comparison.",
-        "Choose the direction best supporting the primary task.",
+        "When adapting a permitted reference, identify observable patterns in hierarchy, typography, spacing, color and contrast. Separate measurements from estimates. A single still cannot establish transitions, focus behavior or how the layout adapts.",
+        "Choose the direction that best supports the target task. Check a representative example with the intended content, primary actions and access needs before reusing proportions or density. State what to preserve, adapt or reject and why.",
         "Record reusable decisions and open tradeoffs."
       ],
       "output": "A chosen direction with rationale, constraints, and tradeoffs.",
@@ -232,7 +309,8 @@
       "capability": "strategic-judgment",
       "sources": [
         "design-consultation",
-        "design-variants"
+        "design-variants",
+        "design-taste"
       ]
     },
     {
@@ -274,6 +352,7 @@
         "Inspect representative rendered states and label inference separately.",
         "Trace tasks through transitions, feedback, errors, and recovery. Check applicable human and automated failure signals agree, recovery is safe, and diagnostic context is useful without disclosing secrets; unobserved error paths remain unknown.",
         "Assess hierarchy, affordances, consistency, accessibility, and responsive behavior. Where motion exists, verify content remains usable without it and inspect transitions, interruption, rest, and repetition for lost state, overflow, or obscured information.",
+        "For temporary feedback, compare the observed duration with the time needed to notice, read and act on the longest plausible message, including translations. Check whether essential information remains available or can be recovered. Still images alone cannot establish timing.",
         "Locate user impact and consolidate duplicate observations. Distinguish real claims and supplied proof from illustrative data, and flag unresolved primary-action dependencies rather than inventing convincing content or silently changing approved decisions.",
         "Preserve justified exceptions rather than applying generic rules."
       ],
@@ -300,7 +379,7 @@
         "Name the user, workaround, and observable problem cost.",
         "Challenge urgency, reachability, differentiation, and the smallest wedge.",
         "Separate evidence from aspiration; prefer interpretations supported by observed user needs over the most desirable answer.",
-        "Identify the assumption most likely to invalidate the idea.",
+        "Distinguish weak demand among reachable users from strong demand in a group too small or hard to reach. Identify the assumption most likely to invalidate the idea. When evidence is insufficient, propose a small experiment, a review date and an observable condition for continuing, changing course or stopping.",
         "Recommend proceed, reshape, defer, or stop.",
         "Carry valid unresolved concerns across review rounds until evidence resolves or supersedes them. A failed later review or acknowledgement does not erase or fix an earlier concern."
       ],
@@ -377,6 +456,7 @@
         "Preserve each check's actual result and complete diagnostic counts independently from shortened report output; successful formatting does not make a failed check pass or add a checked health dimension.",
         "Report checked, skipped, unavailable, and capture-failed dimensions.",
         "Assign no score to an empty run; show partial coverage.",
+        "Before crediting a claimed guarantee, look for a reachable case that exercises it and a known violation rejected for the intended reason. Impossible preconditions or rejection by an unrelated rule leave the claim unproven.",
         "Compare trends only across equivalent fresh coverage.",
         "A capture or interpretation failure is an evidence gap, never a passing check; withhold aggregate scores when required evidence cannot be scored.",
         "When assessing test quality, name each candidate's protected behavior, credible regression, independent value beyond existing coverage, and any implementation access introduced only for testing. Exact wording deserves a fixed check only when its identity is part of the consumed contract or demonstrated behavior, not merely because it appears in guidance.",
@@ -458,10 +538,10 @@
       "method": [
         "Confirm the smallest reproducer against the intended contract, not recorded faulty behavior.",
         "Choose the narrowest coherent correction.",
-        "Verify the reproducer and adjacent behavior.",
+        "Use a focused check of the reproducer and adjacent behavior for quick feedback. If failure persists, revisit the suspected cause instead of weakening the check or repeating it until it passes.",
         "Add or extend regression coverage when practical, showing failure for the original defect before repair and success afterward. If this comparison cannot run safely, report missing proof rather than a verified regression fix.",
         "Separate invalid test setup from a product defect; preserve valid failing evidence rather than deleting it or changing expectations to accept the defect. Attribute a failure to the prior state only with evidence from that state, not because the failing check was unchanged. Missing environmental prerequisites remain blockers, not permission to bypass checks or repair unrelated systems.",
-        "Report fixed behavior separately from remaining risk."
+        "Recheck required behavior on the final correction. Report the scope of each check, fixed behavior, outstanding verification and remaining risk."
       ],
       "output": "A bounded correction with reproduction and regression evidence.",
       "boundary": "Edits only authorized scope; uncertain causes return to investigation.",
@@ -469,6 +549,7 @@
       "sources": [
         "defect-fix-loop",
         "local-verification",
+        "build-check",
         "qa"
       ]
     },
@@ -488,9 +569,10 @@
         "For a first-use claim, try the intended first actions on the exact candidate from a fresh starting state with access equivalent to the intended user's. Record any help needed. Technical readiness alone does not establish usability, and a walkthrough does not establish user preference.",
         "Prepare only authorized realistic state needed for the scenario. Observe both the immediate result and durable effects; acceptance of work is not evidence of completion. A containment or setup failure does not prove the intended target path was exercised.",
         "Probe documented input constraints independently where relevant: violate the selected rule while satisfying the others, so an earlier rejection cannot hide a missing guard. Inspect failure signals, safe recovery, and caller-appropriate diagnostics against the contract.",
+        "Also test plausible extremes within the contract. Combine relevant boundaries such as missing optional values, maximum counts, long unbroken or translated text and narrow space. Keep synthetic examples isolated. A visual approximation can expose a layout risk but cannot prove input handling. Distinguish broken tasks from degraded presentation and unconfirmed risks.",
         "Cover relevant invalid input, denied access, cancellation, retry limits, duplicate effects, competing operations, and partial-failure recovery against the declared contract; do not invent guarantees. For state-changing behavior, map distinct state and owner-action combinations to expected durable results and their own evidence; a sibling case or success status alone does not prove preservation.",
         "For exploratory work, record each observation, current input state, what was learned, and the next discriminating probe. Preserve prior evidence and mark proposed but unrun probes explicitly.",
-        "For regression comparison, verify the prior evidence matches the target and supports safe replay. Missing replay inputs block that comparison, not independent checks; changed inputs invalidate affected observations.",
+        "For regression comparison, verify the prior evidence matches the target and supports safe replay. Recheck each required final state with equivalent inputs and viewing conditions. Mark unobserved timing as unknown. Missing replay inputs block that comparison, not independent checks; changed inputs invalidate affected observations.",
         "Report severity, reproduction, confidence, and coverage limits.",
         "Keep evidence and coverage separate for different surfaces; do not blend incompatible scores. Distinguish passed, failed, blocked, not run, and inconclusive outcomes.",
         "Separate report-only findings from authorized corrections; missing test infrastructure is a coverage gap, not permission to install or modify it."
@@ -540,11 +622,11 @@
       ],
       "method": [
         "Confirm the exact work being handed over, its destination, accepted baseline, and concurrent changes affecting evidence; a changed target invalidates earlier readiness or approval where material. Disclose acceptance criteria changed by the candidate and reconcile them with authorized decisions rather than letting the work certify itself against altered requirements.",
-        "Verify acceptance evidence is current and label partial checks. Confirm that selected checks actually exercised the changed behavior; an empty run or unmapped change leaves a coverage gap, not a pass. Individually accepted contributions do not prove the combined result; check the actual integrated state and interactions before claiming integrated readiness.",
+        "Verify acceptance evidence is current and label partial checks. Distinguish simulated interactions from observed behavior of the actual dependency. Confirm that selected checks exercised the changed behavior; an empty run or unmapped change leaves a coverage gap, not a pass. Individually accepted contributions do not prove the combined result; check the actual integrated state and interactions before claiming integrated readiness.",
         "Separate blockers from optional findings and deferred work.",
         "Check that documentation relevant to changed behavior reflects the final work, including late corrections. Record missing or stale documentation as such rather than implying an audit completed.",
         "Record changed surfaces, recovery, remaining risk, and next owner action. Preserve who approved what and under which conditions; carry approval forward only when those conditions still hold. A handoff label is not authority for further action.",
-        "Declare ready only when the stated gate is met. Make failed or skipped required checks visible to the recipient and name the owner of each outstanding decision."
+        "Declare ready only when the stated gate is met. A focused check is not a substitute for a required broader check. Identify failed or skipped requirements and the owner of each outstanding decision."
       ],
       "output": "A readiness decision and handoff record with evidence.",
       "boundary": "Produces a local readiness judgment and handoff. Publication, deployment, and further changes require their own authorized scope.",
@@ -586,7 +668,7 @@
     {
       "id": "retrospection",
       "title": "Retrospection",
-      "description": "Extract durable lessons from a completed work cycle using verified outcomes.",
+      "description": "Extract durable lessons from a work cycle or preserve the evidence from a paused or abandoned attempt.",
       "phase": "learning",
       "inputs": [
         "work period",
@@ -594,9 +676,11 @@
         "shortcuts and follow-up evidence"
       ],
       "method": [
-        "State reporting period and snapshot date.",
+        "Bound the work cycle or attempt and state when the evidence was collected.",
         "Use verified outcomes rather than intentions.",
+        "For a stopped attempt, retain the question, conditions, cost if known, useful results, failures, untested cases and reason for stopping. Separate a disproved idea from an inconclusive trial. Identify what can be reused and what new evidence would justify another attempt.",
         "Separate measured results, incomplete evidence, and follow-up.",
+        "When estimating rework, confirm which later changes actually reverse earlier decisions. A related edit is only a lead. Use comparable, complete observation periods and report missing history as unknown, not zero.",
         "Record owner, impact, and upgrade trigger for shortcuts. Revisit prior recommendations against current-period evidence and mark them addressed, partial, open, or unassessed; preserve unresolved follow-ups for the next cycle.",
         "Preserve lessons that change future practice."
       ],
@@ -605,7 +689,8 @@
       "capability": "strategic-judgment",
       "sources": [
         "retro",
-        "retrospective-challenge"
+        "retrospective-challenge",
+        "shelved-attempt"
       ]
     },
     {
@@ -645,6 +730,7 @@
       "method": [
         "Establish why work matters and verify current state.",
         "Define behavior, exclusions, dependencies, and affected areas.",
+        "Distinguish permission from obligation. If a rule says an action is allowed only under a condition, ask whether it must also happen when that condition holds. When required, include a positive case that doing nothing would fail.",
         "Write observable acceptance criteria and recovery posture. For planned checks, state the wrong outcome they should reject and what a pass would not establish, including simulated substitutes for real behavior.",
         "Expose ambiguity, contradictions, and unresolved decisions.",
         "Reject detail that changes no necessary decision."
@@ -669,6 +755,7 @@
       "method": [
         "Bind review to observed content and confirm it remains current. For aging work, reassess the original problem, proposed solution, and necessary assumptions against current behavior; mechanical compatibility, age, and sunk effort do not establish value. Recommend retain, rework, or retire with evidence, without implying authority to alter the work.",
         "Trace risks, regressions, missing proof, and incomplete behavior from cause to impact. Test the premise that makes a risky change safe across indirect consumers and lifecycle boundaries, not only direct callers. When accepted inputs widen, inspect downstream handling and reachable sibling paths; distinguish cleared risks from unproven ones.",
+        "Before calling a suspected defect blocking, trace a reachable trigger through the changed decision to a concrete failure and impact. Look for guards, alternate paths and contrary evidence that would break the chain. Keep unsupported hypotheses separate from missing required proof, which can independently prevent readiness.",
         "Collect and consolidate findings against the same candidate before any separately authorized correction. Confirm affected reviewers have finished or stopped before changing their inputs.",
         "Consolidate project checks and manual observations; label unavailable evidence. Expiration of optional exploration does not waive required verification; report unfinished required checks explicitly.",
         "Assess duplicate capability, needless abstraction, and dead flexibility. Reuse advice needs verified authored consumers, compatible behavior, and a benefit after integration costs; similarity alone is not a defect.",
@@ -683,7 +770,8 @@
       "capability": "implementation-and-validation",
       "sources": [
         "review",
-        "modernize"
+        "modernize",
+        "focused-change-review"
       ]
     },
     {

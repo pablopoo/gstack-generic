@@ -1,6 +1,6 @@
 {
   "name": "gstack-power-team",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Repo-local Codex plugin that adapts gstack into local-development product and engineering methodologies.",
   "author": {
     "name": "Pablo Poo"
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "GStack Power Team",
     "shortDescription": "GStack-inspired methods for product and engineering work.",
-    "longDescription": "A repo-local Codex plugin that packages technology-agnostic gstack-inspired methodologies for discovery, specification, planning, visual modeling, building, review, risk analysis, verification, local readiness, documentation, and retrospectives.",
+    "longDescription": "Technology-agnostic methods for local product and engineering work, from discovery and design through planning, staged migration, review, contract simulation, verification, handoff and workflow improvement.",
     "developerName": "Pablo Poo",
     "category": "Productivity",
     "capabilities": [

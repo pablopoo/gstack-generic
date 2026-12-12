@@ -11,10 +11,11 @@ ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins/gstack-power-team"
 SOURCE_DIGESTS = {
     "gstack-skills/LICENSE": "e56fbb5b3d95756f3fa1cfefa24732ec79f18ece1ad08a4e79e00df57e8b198c",
-    "gstack-skills/NOTICE.md": "bba8c7645c1e64e95b4c5d7faae7ac7d8f04f8b30cad39c6fd633e267495d962",
+    "gstack-skills/NOTICE.md": "d8e490ad58aa9cd6aa63d4d16985e42180a89a4a1ad7f659be0889bd376a3b51",
     "gstack-skills/licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "gstack-skills/licenses/MIT-elaya.txt": "5f9af6ce7083838497676a8dfa651ad8e2559fdabd4586afc73587beec476b0e",
     "gstack-skills/licenses/MIT-hallmark.txt": "06088a8b94598626f27612dea42300154bf7be967c85d9d3eee4490cb056af7d",
+    "gstack-skills/licenses/MIT-ibelick.txt": "c615621c4cc1676ccde194e7a01b6469ba477780251bd71e007fc473a49c2c2b",
     "gstack-skills/licenses/MIT-pstack.txt": "bc957ca6bee02792566a1a028d105e02e247c6e77cf057061674273da77b200e",
     "gstack-skills/licenses/MIT-skill-diet.txt": "2d20dfacd9742706e564470dc77438608a1e54b0ed46959f080709389209093c",
     "gstack-skills/licenses/MIT-tstack.txt": "8095f9a9f97d074131f6a2ce09b952d12c18b36f09f4e5df0517c4e64e82c851",

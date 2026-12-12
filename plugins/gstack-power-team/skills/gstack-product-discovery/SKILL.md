@@ -20,7 +20,7 @@ Use available evidence; identify missing information only when it changes the de
 - Name the user, workaround, and observable problem cost.
 - Challenge urgency, reachability, differentiation, and the smallest wedge.
 - Separate evidence from aspiration; prefer interpretations supported by observed user needs over the most desirable answer.
-- Identify the assumption most likely to invalidate the idea.
+- Distinguish weak demand among reachable users from strong demand in a group too small or hard to reach. Identify the assumption most likely to invalidate the idea. When evidence is insufficient, propose a small experiment, a review date and an observable condition for continuing, changing course or stopping.
 - Recommend proceed, reshape, defer, or stop.
 - Carry valid unresolved concerns across review rounds until evidence resolves or supersedes them. A failed later review or acknowledgement does not erase or fix an earlier concern.
 

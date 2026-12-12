@@ -20,6 +20,7 @@ Use available evidence; identify missing information only when it changes the de
 - Inspect representative rendered states and label inference separately.
 - Trace tasks through transitions, feedback, errors, and recovery. Check applicable human and automated failure signals agree, recovery is safe, and diagnostic context is useful without disclosing secrets; unobserved error paths remain unknown.
 - Assess hierarchy, affordances, consistency, accessibility, and responsive behavior. Where motion exists, verify content remains usable without it and inspect transitions, interruption, rest, and repetition for lost state, overflow, or obscured information.
+- For temporary feedback, compare the observed duration with the time needed to notice, read and act on the longest plausible message, including translations. Check whether essential information remains available or can be recovered. Still images alone cannot establish timing.
 - Locate user impact and consolidate duplicate observations. Distinguish real claims and supplied proof from illustrative data, and flag unresolved primary-action dependencies rather than inventing convincing content or silently changing approved decisions.
 - Preserve justified exceptions rather than applying generic rules.
 

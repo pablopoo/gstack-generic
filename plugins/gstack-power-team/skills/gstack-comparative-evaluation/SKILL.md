@@ -18,8 +18,9 @@ Use available evidence; identify missing information only when it changes the de
 ## Method
 
 - Define observable success, alternatives, sampling, retry rules, and stopping criteria before measurement. Freeze these for the comparison; later changes start a separately labeled evaluation, not a revised verdict on the original run.
-- Separate development examples from held-out evidence and disclose prior exposure. Where identity could bias judgment, conceal irrelevant labels and assess observed behavior rather than self-reported compliance.
+- Keep held-out evidence and grading independent of the candidate. Disclose prior exposure to evaluation cases. Where identity could bias judgment, conceal irrelevant labels and assess observed behavior rather than self-reported compliance.
 - Before a costly or consequential evaluation, validate the measurement process with known positive and negative cases and a bounded pilot. Estimate total resource demand with uncertainty; scaling beyond authorized limits requires approval, not self-approval when the owner is unavailable.
+- Check whether variation across independent baseline runs obscures the smallest difference that would change the decision. If the comparison cannot resolve it, report exploratory evidence rather than equivalence or a winner.
 - Hold workload, environment, and coverage constant. For performance claims, verify that correct work actually completes inside the measured interval, separate diagnostic observation from timing, use realistic configurations, and check whether the gain is plausible given the limiting resource and end-to-end workload.
 - Separate measured change from inferred cause and correctness from incremental benefit. A baseline already at the measurement ceiling may leave improvement or equivalence unproven. Opinions about likely behavior are hypotheses, not observed outcomes. When evaluating decision support, record predictions and confidence before revealing the independent reference decision; evaluation alone does not authorize transferring decision authority.
 - Reject missing baselines and non-equivalent coverage.

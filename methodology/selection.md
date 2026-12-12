@@ -9,6 +9,7 @@ Initial reduction: gstack adaptation 0.10.0, based on upstream 1.87.4.0. Later s
 | plan-eng-review | Retained or consolidated | architecture-planning |
 | review | Retained or consolidated | change-review |
 | modernize | Retained or consolidated | change-review |
+| focused-change-review | Retained or consolidated | change-review |
 | benchmark | Retained or consolidated | comparative-evaluation |
 | eval-plan | Retained or consolidated | comparative-evaluation |
 | content-sampling | Retained or consolidated | content-sampling |
@@ -17,14 +18,17 @@ Initial reduction: gstack adaptation 0.10.0, based on upstream 1.87.4.0. Later s
 | context-save | Retained or consolidated | context-stewardship |
 | context-system-design | Retained or consolidated | context-stewardship |
 | learn | Retained or consolidated | context-stewardship |
+| digital-twin | Retained or consolidated | contract-simulation |
 | defect-fix-loop | Retained or consolidated | defect-correction |
 | local-verification | Retained or consolidated | defect-correction |
+| build-check | Retained or consolidated | defect-correction |
 | qa | Retained or consolidated | defect-correction |
 | design-review | Retained or consolidated | design-critique |
 | interface-walkthrough | Retained or consolidated | design-critique |
 | interaction-review | Retained or consolidated | design-critique |
 | design-consultation | Retained or consolidated | design-direction |
 | design-variants | Retained or consolidated | design-direction |
+| design-taste | Retained or consolidated | design-direction |
 | design-implementation-plan | Retained or consolidated | design-implementation-planning |
 | design-motion | Retained or consolidated | design-implementation-planning |
 | diagram-design | Retained or consolidated | diagram-modeling |
@@ -38,6 +42,7 @@ Initial reduction: gstack adaptation 0.10.0, based on upstream 1.87.4.0. Later s
 | implementation-review | Retained or consolidated | implementation-assessment |
 | paired-review | Retained or consolidated | implementation-assessment |
 | deslop-shared-libs | Retained or consolidated | implementation-assessment |
+| port | Retained or consolidated | incremental-migration |
 | autoplan | Retained or consolidated | integrated-planning |
 | scope-first-feature-plan | Retained or consolidated | integrated-planning |
 | devex-review | Retained or consolidated | integrated-planning |
@@ -59,6 +64,7 @@ Initial reduction: gstack adaptation 0.10.0, based on upstream 1.87.4.0. Later s
 | landing-report | Retained or consolidated | readiness-triage |
 | retro | Retained or consolidated | retrospection |
 | retrospective-challenge | Retained or consolidated | retrospection |
+| shelved-attempt | Retained or consolidated | retrospection |
 | cso | Retained or consolidated | risk-assessment |
 | debug-challenge | Retained or consolidated | root-cause-investigation |
 | investigate | Retained or consolidated | root-cause-investigation |
@@ -71,6 +77,7 @@ Initial reduction: gstack adaptation 0.10.0, based on upstream 1.87.4.0. Later s
 | runaway-stopper | Retained or consolidated | scope-control |
 | unfreeze | Retained or consolidated | scope-control |
 | specification | Retained or consolidated | specification |
+| ci-audit | Retained or consolidated | workflow-efficiency |
 | capy-integration | Excluded | Host installation, admission, and runtime integration; not a standalone methodology. Generic authority and capability distinctions belong to existing coordination and scope methods. |
 | ubicloud | Excluded | Remote cloud verification and provider lifecycle operations are outside local-development scope. Generic resource limits and owned recovery are covered by scope control. |
 | make-pdf | Excluded | Operational artifact conversion, not a reusable decision methodology. |

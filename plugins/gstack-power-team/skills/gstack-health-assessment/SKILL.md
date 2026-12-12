@@ -21,6 +21,7 @@ Use available evidence; identify missing information only when it changes the de
 - Preserve each check's actual result and complete diagnostic counts independently from shortened report output; successful formatting does not make a failed check pass or add a checked health dimension.
 - Report checked, skipped, unavailable, and capture-failed dimensions.
 - Assign no score to an empty run; show partial coverage.
+- Before crediting a claimed guarantee, look for a reachable case that exercises it and a known violation rejected for the intended reason. Impossible preconditions or rejection by an unrelated rule leave the claim unproven.
 - Compare trends only across equivalent fresh coverage.
 - A capture or interpretation failure is an evidence gap, never a passing check; withhold aggregate scores when required evidence cannot be scored.
 - When assessing test quality, name each candidate's protected behavior, credible regression, independent value beyond existing coverage, and any implementation access introduced only for testing. Exact wording deserves a fixed check only when its identity is part of the consumed contract or demonstrated behavior, not merely because it appears in guidance.

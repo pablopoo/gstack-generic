@@ -88,7 +88,7 @@ def outputs(catalog):
         "NOTICE.impeccable.md": ROOT / "licenses/NOTICE-impeccable.md",
         "licenses/Apache-2.0-impeccable.txt": ROOT / "licenses/Apache-2.0-impeccable.txt",
     }
-    for name in ("Apache-2.0.txt", "MIT-elaya.txt", "MIT-hallmark.txt",
+    for name in ("Apache-2.0.txt", "MIT-elaya.txt", "MIT-hallmark.txt", "MIT-ibelick.txt",
                  "MIT-pstack.txt", "MIT-skill-diet.txt", "MIT-tstack.txt"):
         legal_sources[f"licenses/{name}"] = ROOT / "gstack-skills/licenses" / name
     for name, source in legal_sources.items():

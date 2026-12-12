@@ -11,6 +11,7 @@ Responsibilities suggest capabilities to look for among available collaborators.
 | [Comparative Evaluation](../skills/gstack-comparative-evaluation/SKILL.md) | bounded-evidence-work |
 | [Content Sampling](../skills/gstack-content-sampling/SKILL.md) | bounded-evidence-work |
 | [Context Stewardship](../skills/gstack-context-stewardship/SKILL.md) | bounded-evidence-work |
+| [Contract Simulation](../skills/gstack-contract-simulation/SKILL.md) | implementation-and-validation |
 | [Defect Correction](../skills/gstack-defect-correction/SKILL.md) | implementation-and-validation |
 | [Design Critique](../skills/gstack-design-critique/SKILL.md) | implementation-and-validation |
 | [Design Direction](../skills/gstack-design-direction/SKILL.md) | strategic-judgment |
@@ -21,6 +22,7 @@ Responsibilities suggest capabilities to look for among available collaborators.
 | [Evidence Extraction](../skills/gstack-evidence-extraction/SKILL.md) | bounded-evidence-work |
 | [Health Assessment](../skills/gstack-health-assessment/SKILL.md) | bounded-evidence-work |
 | [Implementation Assessment](../skills/gstack-implementation-assessment/SKILL.md) | strategic-judgment |
+| [Incremental Migration](../skills/gstack-incremental-migration/SKILL.md) | strategic-judgment |
 | [Integrated Plan Review](../skills/gstack-integrated-planning/SKILL.md) | strategic-judgment |
 | [Integration Handoff](../skills/gstack-integration-handoff/SKILL.md) | implementation-and-validation |
 | [Method Codification](../skills/gstack-method-codification/SKILL.md) | strategic-judgment |
@@ -34,3 +36,4 @@ Responsibilities suggest capabilities to look for among available collaborators.
 | [Scenario Evaluation](../skills/gstack-scenario-evaluation/SKILL.md) | bounded-evidence-work |
 | [Scope Control](../skills/gstack-scope-control/SKILL.md) | strategic-judgment |
 | [Specification](../skills/gstack-specification/SKILL.md) | strategic-judgment |
+| [Workflow Efficiency](../skills/gstack-workflow-efficiency/SKILL.md) | bounded-evidence-work |

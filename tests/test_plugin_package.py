@@ -13,7 +13,7 @@ MANIFEST = ".codex-plugin/plugin.json"
 LEGAL_FILES = {
     "NOTICE.md", "NOTICE.upstream.md", "NOTICE.impeccable.md",
     "licenses/Apache-2.0.txt", "licenses/Apache-2.0-impeccable.txt",
-    "licenses/MIT-elaya.txt", "licenses/MIT-hallmark.txt",
+    "licenses/MIT-elaya.txt", "licenses/MIT-hallmark.txt", "licenses/MIT-ibelick.txt",
     "licenses/MIT-pstack.txt", "licenses/MIT-skill-diet.txt",
     "licenses/MIT-tstack.txt",
 }

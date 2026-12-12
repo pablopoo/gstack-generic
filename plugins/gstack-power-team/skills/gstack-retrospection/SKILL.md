@@ -1,6 +1,6 @@
 ---
 name: gstack-retrospection
-description: "Extract durable lessons from a completed work cycle using verified outcomes."
+description: "Extract durable lessons from a work cycle or preserve the evidence from a paused or abandoned attempt."
 ---
 
 # Retrospection
@@ -17,9 +17,11 @@ Use available evidence; identify missing information only when it changes the de
 
 ## Method
 
-- State reporting period and snapshot date.
+- Bound the work cycle or attempt and state when the evidence was collected.
 - Use verified outcomes rather than intentions.
+- For a stopped attempt, retain the question, conditions, cost if known, useful results, failures, untested cases and reason for stopping. Separate a disproved idea from an inconclusive trial. Identify what can be reused and what new evidence would justify another attempt.
 - Separate measured results, incomplete evidence, and follow-up.
+- When estimating rework, confirm which later changes actually reverse earlier decisions. A related edit is only a lead. Use comparable, complete observation periods and report missing history as unknown, not zero.
 - Record owner, impact, and upgrade trigger for shortcuts. Revisit prior recommendations against current-period evidence and mark them addressed, partial, open, or unassessed; preserve unresolved follow-ups for the next cycle.
 - Preserve lessons that change future practice.
 

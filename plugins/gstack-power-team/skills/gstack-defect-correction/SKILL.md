@@ -19,10 +19,10 @@ Use available evidence; identify missing information only when it changes the de
 
 - Confirm the smallest reproducer against the intended contract, not recorded faulty behavior.
 - Choose the narrowest coherent correction.
-- Verify the reproducer and adjacent behavior.
+- Use a focused check of the reproducer and adjacent behavior for quick feedback. If failure persists, revisit the suspected cause instead of weakening the check or repeating it until it passes.
 - Add or extend regression coverage when practical, showing failure for the original defect before repair and success afterward. If this comparison cannot run safely, report missing proof rather than a verified regression fix.
 - Separate invalid test setup from a product defect; preserve valid failing evidence rather than deleting it or changing expectations to accept the defect. Attribute a failure to the prior state only with evidence from that state, not because the failing check was unchanged. Missing environmental prerequisites remain blockers, not permission to bypass checks or repair unrelated systems.
-- Report fixed behavior separately from remaining risk.
+- Recheck required behavior on the final correction. Report the scope of each check, fixed behavior, outstanding verification and remaining risk.
 
 ## Result
 
